@@ -1,0 +1,861 @@
+1.Write a python program to implement cryptography Algorithm DES
+
+pip install pycryptodome
+	
+
+	# DES Encryption and Decryption
+from Crypto.Cipher import DES
+from Crypto.Random import get_random_bytes
+from Crypto.Util.Padding import pad, unpad
+
+key = get_random_bytes(8)  # DES uses 8-byte key
+
+message = input("Enter the message for Encryption and Decryption: ")
+
+# Encryption
+cipher = DES.new(key, DES.MODE_ECB)
+ciphertext = cipher.encrypt(pad(message.encode(), DES.block_size))
+
+print("Encrypted (Hex Format):", ciphertext.hex())
+
+# Decryption
+cipher = DES.new(key, DES.MODE_ECB)
+decrypted = unpad(cipher.decrypt(ciphertext), DES.block_size)
+
+print("Decrypted Message:", decrypted.decode())
+
+
+
+2.Write a python program to implement SHA Message Digest Algorithms
+
+	# SHA-256 Message Digest
+import hashlib
+
+message = input("Enter message: ")
+
+# Generate SHA-256 hash
+hash_value = hashlib.sha256(message.encode()).hexdigest()
+
+print("SHA-256 Digest:", hash_value)
+
+
+
+3.Write a simple python program that generates a client with the private and public keys by
+using RSA algorithm
+
+	# RSA Client Key Generation
+from Crypto.PublicKey import RSA
+import binascii
+
+class Client:
+    def __init__(self):
+        key = RSA.generate(1024)     # Generate RSA key pair
+        self.private_key = key
+        self.public_key = key.publickey()
+
+    def identity(self):
+        return binascii.hexlify(self.public_key.export_key(format='DER')).decode('ascii')
+
+# Create client
+raj = Client()
+
+# Display public identity
+print("Sender:", raj.identity())
+
+
+4.Write a python program for creating transaction class that can send and receive
+cryptocurrency and test it .
+	
+	# Simple Cryptocurrency Transaction Example
+import datetime
+import binascii
+from Crypto.PublicKey import RSA
+
+# Client class (creates public/private keys)
+class Client:
+    def __init__(self):
+        key = RSA.generate(1024)
+        self.private_key = key
+        self.public_key = key.publickey()
+
+    @property
+    def identity(self):
+        return binascii.hexlify(self.public_key.export_key(format='DER')).decode('ascii')
+
+# Transaction class
+class Transaction:
+    def __init__(self, sender, recipient, value):
+        self.sender = sender.identity
+        self.recipient = recipient
+        self.value = value
+        self.time = datetime.datetime.now()
+
+    def display(self):
+        print("Sender:", self.sender)
+        print("Recipient:", self.recipient)
+        print("Value:", self.value)
+        print("Time:", self.time)
+        print("---------------------")
+
+# Create clients
+Raj = Client()
+Prashant = Client()
+
+# Create transactions
+t1 = Transaction(Raj, Prashant.identity, 15.0)
+t2 = Transaction(Prashant, Raj.identity, 10.0)
+
+# Display transactions
+print("Transaction 1")
+t1.display()
+
+print("Transaction 2")
+t2.display()
+	
+
+5.Write a python program for Creating a blockchain, a genesis block and execute it
+	# Simple Blockchain Example
+import hashlib
+import datetime
+
+class Block:
+    def __init__(self, index, previous_hash, data):
+        self.index = index
+        self.timestamp = datetime.datetime.now()
+        self.data = data
+        self.previous_hash = previous_hash
+        self.hash = self.calculate_hash()
+
+    def calculate_hash(self):
+        text = str(self.index) + str(self.previous_hash) + str(self.timestamp) + str(self.data)
+        return hashlib.sha256(text.encode()).hexdigest()
+
+# Create Genesis Block
+genesis_block = Block(0, "0", "Genesis Block")
+
+# Create another block
+block2 = Block(1, genesis_block.hash, "Second Block Data")
+
+# Blockchain list
+blockchain = [genesis_block, block2]
+
+# Display blockchain
+for block in blockchain:
+    print("Block #", block.index)
+    print("Timestamp:", block.timestamp)
+    print("Data:", block.data)
+    print("Hash:", block.hash)
+    print("-----------------------")
+	
+	
+6.Write the solidity Code and demonstrate Local, State and Global variable and arithmetic,comparisons, logical operator used in solidity programming
+
+	
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract DemoContract {
+
+    // State Variable
+    uint public stateNumber = 10;
+
+    // Variables for operator demonstration
+    uint a = 10;
+    uint b = 5;
+
+    // Local Variable Example
+    function localVariable() public pure returns(uint) {
+        uint localNumber = 5;
+        return localNumber;
+    }
+
+    // Global Variable Example
+    function globalVariable() public view returns(address, uint) {
+        return (msg.sender, block.number);
+    }
+
+    // State Variable Function
+    function getStateVariable() public view returns(uint) {
+        return stateNumber;
+    }
+
+    // Arithmetic Operators
+    function arithmetic() public view returns(uint, uint, uint, uint) {
+        return (a + b, a - b, a * b, a / b);
+    }
+
+    // Comparison Operators
+    function comparison() public view returns(bool, bool, bool) {
+        return (a > b, a == b, a != b);
+    }
+
+    // Logical Operators
+    function logical() public view returns(bool) {
+        return (a > 0 && b > 0);
+    }
+}
+	
+		
+7.Write the solidity Code for implementing the following cryptographic function sha256 and keccak256
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract CryptoDemo {
+
+    // SHA256 Hash Function
+    function generateSHA256(string memory text) public pure returns(bytes32) {
+        return sha256(abi.encodePacked(text));
+    }
+
+    // Keccak256 Hash Function
+    function generateKeccak256(string memory text) public pure returns(bytes32) {
+        return keccak256(abi.encodePacked(text));
+    }
+}
+	
+8.Write the solidity Code for demonstrating Hierarchical inheritance in solidity
+	
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Parent Contract
+contract Parent {
+
+    function showMessage() public pure returns(string memory) {
+        return "This is Parent Contract";
+    }
+}
+
+// First Child Contract
+contract Child1 is Parent {
+
+    function child1Function() public pure returns(string memory) {
+        return "This is Child1 Contract";
+    }
+}
+
+// Second Child Contract
+contract Child2 is Parent {
+
+    function child2Function() public pure returns(string memory) {
+        return "This is Child2 Contract";
+    }
+}
+	
+
+9.Write the solidity Code to decide on following factors
+
+
+10.Declare a variable oldValue and Get another variable newValue,
+if newValue is greater than 100, then assign newValue to oldValue.
+if newValue is greater than 500, then assign newValue to oldValue*2+100
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ValueCheck {
+
+    uint public oldValue;
+
+    function updateValue(uint newValue) public {
+
+        if(newValue > 500){
+            oldValue = oldValue * 2 + 100;
+        }
+        else if(newValue > 100){
+            oldValue = newValue;
+        }
+    }
+
+    function getValue() public view returns(uint){
+        return oldValue;
+    }
+}
+	
+
+11.Write the solidity Code for the following and demonstrate the following
+Fixed size Array
+Dynamic Array
+	
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ArrayDemo {
+
+    // Fixed Size Array
+    uint[3] public fixedArray = [10, 20, 30];
+
+    // Dynamic Array
+    uint[] public dynamicArray;
+
+    // Add element to Dynamic Array
+    function addValue(uint value) public {
+        dynamicArray.push(value);
+    }
+
+    // Get Dynamic Array
+    function getDynamicArray() public view returns(uint[] memory){
+        return dynamicArray;
+    }
+}
+	
+
+12.Write the solidity Code for demonstrating
+Function
+Function Modifiers
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract FunctionModifierDemo {
+
+    address public owner;
+    uint public number;
+
+    // Constructor sets the owner
+    constructor() {
+        owner = msg.sender;
+    }
+
+    // Function Modifier
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not the owner");
+        _;
+    }
+
+    // Normal Function
+    function setNumber(uint _num) public {
+        number = _num;
+    }
+
+    // Function using Modifier
+    function setNumberByOwner(uint _num) public onlyOwner {
+        number = _num;
+    }
+
+    // Function to get value
+    function getNumber() public view returns(uint){
+        return number;
+    }
+}
+
+
+13.Write the solidity Code for demonstrating
+View Functions
+Pure Functions
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ViewPureDemo {
+
+    uint public number = 50;
+
+    // View Function
+    function getNumber() public view returns(uint) {
+        return number;
+    }
+
+    // Pure Function
+    function addNumbers(uint a, uint b) public pure returns(uint) {
+        return a + b;
+    }
+}
+	
+14.Write the solidity Code for creating smart contract to set and get variable.
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SetGetDemo {
+
+    uint public value;
+
+    // Function to set value
+    function setValue(uint _value) public {
+        value = _value;
+    }
+
+    // Function to get value
+    function getValue() public view returns(uint){
+        return value;
+    }
+}
+	
+
+15.Write the solidity Code for demonstrating single inheritance in solidity
+	
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Parent Contract
+contract Parent {
+
+    function parentMessage() public pure returns(string memory) {
+        return "This is Parent Contract";
+    }
+}
+
+// Child Contract inheriting Parent
+contract Child is Parent {
+
+    function childMessage() public pure returns(string memory) {
+        return "This is Child Contract";
+    }
+}
+	
+
+16.Write the solidity Code for demonstrating Hierarchical inheritance in solidity
+
+	Same as question number 8
+
+
+17.Write the solidity Code for demonstrating Hybrid inheritance in solidity
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Base Contract
+contract A {
+    function messageA() public pure returns(string memory){
+        return "This is Contract A";
+    }
+}
+
+// First Child Contract
+contract B is A {
+    function messageB() public pure returns(string memory){
+        return "This is Contract B";
+    }
+}
+
+// Second Child Contract
+contract C is A {
+    function messageC() public pure returns(string memory){
+        return "This is Contract C";
+    }
+}
+
+// Hybrid Inheritance Contract
+contract D is B, C {
+    function messageD() public pure returns(string memory){
+        return "This is Contract D";
+    }
+}
+
+
+18.Write the solidity Code for demonstrating Constructors in smart contract.
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ConstructorDemo {
+
+    uint public number;
+
+    // Constructor runs only once when contract is deployed
+    constructor(uint _num) {
+        number = _num;
+    }
+
+    // Function to get the value
+    function getNumber() public view returns(uint) {
+        return number;
+    }
+}
+
+
+19.Write a Simple contract that can get, increment and decrement the count store in the
+contract in solidity
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Counter {
+
+    uint public count;
+
+    // Get current count
+    function getCount() public view returns(uint){
+        return count;
+    }
+
+    // Increment count
+    function increment() public {
+        count = count + 1;
+    }
+
+    // Decrement count
+    function decrement() public {
+        count = count - 1;
+    }
+}
+	
+	
+20.Write the solidity Code to Calculate sum of n fibonacci series numbers using While loop .
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Fibonacci {
+
+    function fibonacciSum(uint n) public pure returns(uint) {
+        uint a = 0;
+        uint b = 1;
+        uint sum = 0;
+        uint i = 0;
+
+        while(i < n){
+            sum = sum + a;
+            uint next = a + b;
+            a = b;
+            b = next;
+            i++;
+        }
+
+        return sum;
+    }
+}
+	
+
+21.Write the solidity Code to Calculate sum of n odd natural numbers using do While loop .
+
+	// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract OddSum {
+
+    function sumOdd(uint n) public pure returns(uint) {
+
+        uint i = 1;
+        uint count = 0;
+        uint sum = 0;
+
+        do {
+            sum = sum + i;
+            i = i + 2;
+            count++;
+        } while(count < n);
+
+        return sum;
+    }
+}
+	
+
+22.Design an Addition Dapp
+
+
+23.Write the solidity Code for creating Creating Ethereum ERC20 token
+
+
+24.Design a Subtraction Dapp
+
+
+25. Demonstrate Working with MetaMask
+a. Install Metamask ,Create account ,Deposit Ether
+b. Transfer ether in between accounts and observe the transaction  details
+
+
+Practical No.9: ADDITION DAPP
+
+Aim : To develop and deploy an Addition Smart Contract and create a simple web-based DApp to perform addition using blockchain.
+
+Theory :
+A Decentralized Application (DApp) interacts with a blockchain smart contract instead of a traditional backend server.
+Here:
+Smart contract performs addition
+Web interface sends values
+Blockchain executes logic
+Result returns to frontend
+This demonstrates how frontend interacts with blockchain using Web3.
+
+Solution:
+Step 1: Install Required Tools
+1. Node.js
+	node -v
+npm -v
+
+2. VS Code
+	
+3. Install Truffle
+	
+	Open VS Code Terminal:
+		truffle version
+		
+4. Install Ganache
+	Download → https://trufflesuite.com/ganache/
+	
+	
+	
+	
+	Click on key and copy address it will help later
+
+
+5. Install MetaMask
+	Add Chrome Extension.
+	
+Add custom network
+	
+
+
+RPC URL = http://127.0.0.1:7545
+
+
+
+
+
+	
+	
+	
+Step 2: CREATE PROJECT
+
+	Vs Code:
+	mkdir AdditionDapp
+cd AdditionDapp
+truffle init
+	
+	Project folders created:
+	contracts/
+migrations/
+test/
+truffle-config.js
+	
+	npm init -y
+	
+Step 3: Create Smart Contract
+	Go to:
+		contracts/
+	Create new file:
+		Addition.sol
+	
+	Code:
+		// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
+
+contract Addition {
+    function add(uint256 a, uint256 b) public pure returns(uint256){
+        return a + b;
+    }
+}
+		
+Step 4: Create Migration File
+	Go to:
+		migrations/
+
+	Create new file:
+		2_deploy_addition.js
+	
+
+	Code:
+		const Addition = artifacts.require("Addition");
+
+module.exports = function (deployer) {
+  deployer.deploy(Addition);
+};
+		
+Step 5: Connect Ganache to Truffle
+	Open:
+		truffle-config.js	
+Update this part:
+
+networks: {
+  development: {
+    host: "127.0.0.1",
+    port: 7545,
+    network_id: "*"
+  }
+},
+compilers: {
+  solc: {
+    version: "0.8.19"
+  }
+}
+
+Step 6: Compile & Deploy
+	Run in terminal:
+		truffle compile
+		truffle migrate
+	
+	Copy contract address — we need it later.
+	0xF6C1FCCd105E731Ae925fC2c17D44d1a79EB5b7c
+	
+Step 7: Create Frontend
+	Create new folder:
+		frontend/
+	Inside create:
+		Index.html
+app.js
+	
+
+Index.html
+Code:
+	<!DOCTYPE html>
+<html>
+<head>
+<title>Addition DApp</title>
+</head>
+
+<body>
+<h2>Addition DApp</h2>
+
+<input id="num1" placeholder="Enter first number">
+<input id="num2" placeholder="Enter second number">
+
+<br><br>
+
+<button onclick="addNumbers()">Add</button>
+
+<h3>Result: <span id="result"></span></h3>
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.7.5/dist/web3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+app.js
+Code:
+PASTE_YOUR_CONTRACT_ADDRESS
+
+	let web3;
+let contract;
+
+const contractAddress = "0xF6C1FCCd105E731Ae925fC2c17D44d1a79EB5b7c";
+
+const abi = [
+{
+"inputs":[
+{"internalType":"uint256","name":"a","type":"uint256"},
+{"internalType":"uint256","name":"b","type":"uint256"}
+],
+"name":"add",
+"outputs":[{"internalType":"uint256","name":"","type":"uint256"}],
+"stateMutability":"pure",
+"type":"function"
+}
+];
+
+window.addEventListener('load', async () => {
+  if(window.ethereum){
+    web3 = new Web3(window.ethereum);
+    await window.ethereum.request({ method: 'eth_requestAccounts' });
+    contract = new web3.eth.Contract(abi, contractAddress);
+  }
+});
+
+async function addNumbers(){
+  const a = document.getElementById("num1").value;
+  const b = document.getElementById("num2").value;
+  const result = await contract.methods.add(a,b).call();
+  document.getElementById("result").innerText = result;
+}
+
+
+
+Step 8: Run DApp
+	Right click index.html
+		Open with Live Server
+
+
+Practical No.12 : ERC-20 TOKEN
+
+Aim : To create and deploy an ERC-20 Token using Solidity and add it to MetaMask.
+
+Theory :
+An ERC-20 Token is a standard for creating fungible tokens on the Ethereum blockchain.
+ERC-20 defines rules such as:
+totalSupply() → total tokens
+balanceOf() → check balance
+transfer() → send tokens
+approve() → allow spending
+This ensures interoperability between wallets and DApps.
+ERC-20 tokens are widely used for:
+Cryptocurrencies
+Reward tokens
+Utility tokens
+In this practical, we create our own token using OpenZeppelin ERC-20 library
+
+
+Solution:
+		
+		
+		https://cloud.google.com/application/web3/faucet/ethereum/sepolia
+		
+		
+		
+Step 1: Open Remix IDE
+https://remix.ethereum.org
+
+Step 2: Create a New File
+_mytoken.sol
+
+Step 3: Solidity Code
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/ERC20.sol";
+
+contract MyToken is ERC20 {
+
+    constructor() ERC20("MyToken", "MTK") {
+        _mint(msg.sender, 1000000 * 10 ** decimals());
+    }
+}
+
+Step 4: Compile Contract
+
+
+Step 5: Deploy Contract
+	Deploy & Run Transactions tab
+	
+Change:
+Environment → Sepolia Testnet - MetaMask
+
+MetaMask will open → click Connect
+
+Deploy
+
+
+Step 6: Copy Contract Address
+	After deployment, Remix will show:
+		Contract Address → Copy it
+
+0x57469977eF16ef4cF985F75e900418e915464924
+	Step 7: Add Token to MetaMask
+	Open MetaMask:
+		Assets → Import Tokens
+ 		Paste Contract Address
+
+
+MetaMask will auto detect:
+ 		Token Name: MyToken
+ 		Symbol: MTK
+		
+Click Import
+
+Step 8: View Balance
+	You will now see:
+		1,000,000 MTK
+
+
+
+Step 9: Transfer Token
+	In MetaMask:
+		Click MTK
+Send → Enter another wallet address
+
+	
+	
+Step 10: Check Trasnction
+Copy address:
+
+
+
+0x57469977eF16ef4cF985F75e900418e915464924
+
+GO to:
+https://sepolia.etherscan.io/
+
+Select token -> add address
+
+
